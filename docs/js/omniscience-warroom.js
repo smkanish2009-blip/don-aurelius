@@ -1187,9 +1187,9 @@
     resizeCanvases();
     window.addEventListener('resize', resizeCanvases);
 
-    // Initialize Real 3D Tactical Earth Engine
+    // Initialize Real 3D Tactical Earth Engine (delegates to React Three Fiber Studio when mounted)
     const initGlobe = () => {
-      globeEngine = new RealTacticalEarth(webglCanvas, hub => {
+      const handleHubSelect = hub => {
         const cityEl = document.getElementById('telemetry-hub-name');
         const spreadEl = document.getElementById('telemetry-hub-spread');
         const volEl = document.getElementById('telemetry-hub-vol');
@@ -1198,15 +1198,50 @@
         if (spreadEl) spreadEl.textContent = hub.spread;
         if (volEl) volEl.textContent = hub.vol;
         if (statusEl) statusEl.textContent = hub.status;
-      });
+      };
+
+      const earthHooks = {
+        onCitySelect: handleHubSelect,
+        playClick: () => audio.playClick(),
+        playSonar: () => audio.playSonar(),
+        speak: (txt) => audio.speak(txt)
+      };
+      window.__aureusEarthHooks = earthHooks;
+
+      if (webglCanvas.tagName !== 'CANVAS' || window.__AUREUS_R3F_ACTIVE__) {
+        if (window.AureusWeb3D && typeof window.AureusWeb3D.registerEarthHooks === 'function') {
+          window.AureusWeb3D.registerEarthHooks(earthHooks);
+        }
+        globeEngine = {
+          _autoRotate: true,
+          get autoRotate() { return this._autoRotate; },
+          set autoRotate(val) {
+            this._autoRotate = Boolean(val);
+            window.__aureusPendingEarthState = Object.assign(window.__aureusPendingEarthState || {}, { autoRotate: this._autoRotate });
+            if (window.AureusWeb3D && typeof window.AureusWeb3D.setEarthAutoRotate === 'function') {
+              window.AureusWeb3D.setEarthAutoRotate(this._autoRotate);
+            }
+          },
+          setMode(mode) {
+            window.__aureusPendingEarthState = Object.assign(window.__aureusPendingEarthState || {}, { viewMode: mode });
+            if (window.AureusWeb3D && typeof window.AureusWeb3D.setEarthMode === 'function') {
+              window.AureusWeb3D.setEarthMode(mode);
+            }
+          },
+          resize() {},
+          render() {}
+        };
+      } else if (typeof THREE !== 'undefined') {
+        globeEngine = new RealTacticalEarth(webglCanvas, handleHubSelect);
+      }
       resizeCanvases();
     };
 
-    if (typeof THREE !== 'undefined') {
+    if (webglCanvas.tagName !== 'CANVAS' || window.__AUREUS_R3F_ACTIVE__ || typeof THREE !== 'undefined') {
       initGlobe();
     } else {
       const waitThree = setInterval(() => {
-        if (typeof THREE !== 'undefined') {
+        if (window.__AUREUS_R3F_ACTIVE__ || typeof THREE !== 'undefined') {
           clearInterval(waitThree);
           initGlobe();
         }
@@ -1291,6 +1326,10 @@
         tabButtons.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         currentMode = btn.getAttribute('data-mode');
+        window.__aureusPendingEarthState = Object.assign(window.__aureusPendingEarthState || {}, { isCockpitGlobeTab: currentMode === 'globe' });
+        if (window.AureusWeb3D && typeof window.AureusWeb3D.setCockpitGlobeTab === 'function') {
+          window.AureusWeb3D.setCockpitGlobeTab(currentMode === 'globe');
+        }
 
         if (currentMode === 'globe') {
           webglCanvas.style.display = 'block';
@@ -1695,7 +1734,11 @@ Founder: SM.KANISH • Sovereign AI Syndicate`;
     window.breachCockpit = function() {
       audio.init();
       audio.playBreach();
-      deck.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (window.aureusScrollTo) {
+        window.aureusScrollTo(deck, { offset: -64, duration: 0.9 });
+      } else {
+        deck.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
       setTimeout(() => {
         deck.classList.add('fullscreen-mode');
         resizeCanvases();

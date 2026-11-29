@@ -21,7 +21,7 @@
   </script>
 
   <!-- Enterprise Security & Content Protection Headers -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https: wss:; frame-src 'self' https://s.tradingview.com https://www.tradingview.com https://www.google.com https://maps.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://s.tradingview.com https://www.tradingview.com https://www.google.com https://maps.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta http-equiv="X-Frame-Options" content="DENY">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -385,11 +385,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
 
-  <!-- Three.js 3D WebGL Engine & GLTFLoader -->
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-  <!-- Lenis Inertial Smooth Scrolling Engine ($10,000 Agency Momentum Standard) -->
-  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <!-- React Three Fiber + Drei + Postprocessing + Lenis Studio Bundle -->
+  <script type="module" src="assets/web3d/aureus-studio-3d.js?v=20261129"></script>
 
   <link rel="stylesheet" href="css/omniscience-warroom.css?v=original_gold_20261007">
   <link rel="stylesheet" href="css/apple-hig-motion.css?v=20261009">
@@ -449,7 +446,19 @@
       max-width: 100%;
       overflow-x: hidden;
       width: 100%;
-      scroll-behavior: smooth;
+    }
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+    .lenis.lenis-smooth [data-lenis-prevent],
+    .lenis.lenis-smooth [data-lenis-prevent-wheel] {
+      overscroll-behavior: contain;
+    }
+    .lenis:not(.lenis-autoToggle).lenis-stopped {
+      overflow: clip;
     }
 
     body {
@@ -6675,7 +6684,8 @@ body {
       align-items: center !important;
       gap: 5px !important;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6) !important;
-      z-index: 2 !important;
+      z-index: 5 !important;
+      pointer-events: none !important;
     }
     .opal-stage-badge.top-right {
       top: 10px !important;
@@ -7210,9 +7220,9 @@ body {
             Autonomous multi-agent neural syndicate executing high-volatility spot Gold regimes with 0.38ms sub-millisecond precision.
           </p>
 
-          <!-- 3D Visual Centerpiece Stage (Interactive Three.js WebGL & MotionSites Standard) -->
+          <!-- 3D Visual Centerpiece Stage (Interactive React Three Fiber Studio HDRI Stage) -->
           <div class="opal-hero-3d-stage" id="opal-3d-interactive-stage">
-            <canvas id="aureus-3d-hero-canvas" class="opal-hero-3d-canvas" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: auto;"></canvas>
+            <div id="aureus-3d-hero-canvas" class="opal-hero-3d-canvas" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: auto;"></div>
             <img src="assets/scene1_brand_emblem_3d.webp" alt="Don Aurelius Sovereign 3D Emblem" class="opal-hero-3d-bg" id="aureus-3d-poster" onerror="this.src='assets/don_aurelius.webp'" style="transition: opacity 0.5s ease;">
             <div class="opal-hero-3d-overlay"></div>
             <!-- Floating Live Telemetry Badges -->
@@ -8284,10 +8294,9 @@ body {
           </div>
         </div>
 
-        <!-- 3D Interactive Quantum Hologram Stage -->
+        <!-- 3D Interactive Quantum Hologram Stage (React Three Fiber Studio HDRI + Postprocessing) -->
         <div class="hero-3d-stage" id="hero-stage" style="margin-top: 24px;">
-          <canvas id="stage-3d-canvas" class="stage-canvas" role="img" aria-label="Interactive 3D Holographic Model of Don Aurelius Algorithmic Core. Click and drag to inspect geometry."></canvas>
-          <div class="stage-label">3D QUANTUM AUREUS CORE • INTERACTIVE HOLOGRAM</div>
+          <div id="stage-3d-canvas" class="stage-canvas r3f-stage-mount" role="img" aria-label="Interactive 3D Holographic Model of Don Aurelius Algorithmic Core. Click and drag to inspect geometry."></div>
         </div>
 
         <!-- Live Telemetry Stats Bar in Apple Liquid Glass Capsule -->
@@ -9336,8 +9345,8 @@ body {
                   <button type="button" class="globe-sub-btn" id="btn-view-autorotate" title="Toggle Auto-Rotation">ROTATION</button>
                 </div>
 
-                <!-- Real 3D WebGL Earth Globe Canvas -->
-                <canvas id="cockpit-webgl-canvas" role="img" aria-label="Real 3D Photorealistic Earth Globe rendered with Three.js WebGL and NASA satellite topography."></canvas>
+                <!-- Real 3D WebGL Earth Globe Canvas (React Three Fiber PBR Studio) -->
+                <div id="cockpit-webgl-canvas" data-lenis-prevent-wheel style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1;" role="img" aria-label="Real 3D Photorealistic Earth Globe rendered with React Three Fiber WebGL PBR Studio HDRI and NASA satellite topography."></div>
 
                 <!-- Google Maps Interactive Satellite Frame -->
                 <div id="cockpit-gmaps-container" class="cockpit-gmaps-overlay" style="display:none;">
@@ -10517,133 +10526,11 @@ body {
     });
 
     /* ==========================================================================
-       3. Hero 3D Interactive Stage Canvas (Offscreen & Scroll Guarded)
+       3. Hero 3D HUD Controller Initializer (WebGL handled by React Three Fiber)
        ========================================================================== */
-    function initHeroStageCanvas() {
-      const canvas = document.getElementById('stage-3d-canvas');
-      if (!canvas || typeof THREE === 'undefined' || canvas.dataset.hasEngine) return;
-      canvas.dataset.hasEngine = 'true';
-
-      const width = canvas.clientWidth || 580;
-      const height = canvas.clientHeight || 190;
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
-      camera.position.z = 24;
-
-      const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: false });
-      renderer.setPixelRatio(1.0);
-      renderer.setSize(width, height);
-
-      window.addEventListener('resize', () => {
-        const newWidth = canvas.clientWidth || 320;
-        const newHeight = canvas.clientHeight || 160;
-        camera.aspect = newWidth / newHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(newWidth, newHeight);
-      }, { passive: true });
-
-      const stageGroup = new THREE.Group();
-      scene.add(stageGroup);
-
-      const coreGeom = new THREE.OctahedronGeometry(6.5, 2);
-      const coreMat = new THREE.MeshStandardMaterial({
-        color: 0xf0c75e,
-        metalness: 0.8,
-        roughness: 0.3,
-        wireframe: true
-      });
-      const coreMesh = new THREE.Mesh(coreGeom, coreMat);
-      stageGroup.add(coreMesh);
-
-      const innerGeom = new THREE.IcosahedronGeometry(4.2, 1);
-      const innerMat = new THREE.MeshBasicMaterial({
-        color: 0x06b6d4,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.5
-      });
-      const innerMesh = new THREE.Mesh(innerGeom, innerMat);
-      stageGroup.add(innerMesh);
-
-      const ringGeom = new THREE.TorusGeometry(8.5, 0.12, 16, 40);
-      const ringMat = new THREE.MeshBasicMaterial({
-        color: 0xf0c75e,
-        transparent: true,
-        opacity: 0.45
-      });
-      const ringMesh = new THREE.Mesh(ringGeom, ringMat);
-      ringMesh.rotation.x = Math.PI / 3;
-      stageGroup.add(ringMesh);
-
-      const light = new THREE.PointLight(0xfff1b8, 2, 50);
-      light.position.set(10, 15, 15);
-      scene.add(light);
-      scene.add(new THREE.AmbientLight(0x333333));
-
-      let isHeroVisible = true;
-      const heroObserver = new IntersectionObserver((entries) => {
-        isHeroVisible = entries[0].isIntersecting;
-      }, { threshold: 0.05 });
-      heroObserver.observe(canvas);
-
-      let isDragging = false;
-      let prevMousePos = { x: 0, y: 0 };
-
-      const onPointerMove = (clientX, clientY) => {
-        if (!isDragging) return;
-        const deltaX = clientX - prevMousePos.x;
-        const deltaY = clientY - prevMousePos.y;
-        stageGroup.rotation.y += deltaX * 0.015;
-        stageGroup.rotation.x += deltaY * 0.015;
-        prevMousePos = { x: clientX, y: clientY };
-      };
-
-      const onMouseMoveWindow = (e) => onPointerMove(e.clientX, e.clientY);
-      const onTouchMoveWindow = (e) => {
-        if (e.touches.length > 0) onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
-      };
-
-      const onPointerUp = () => {
-        isDragging = false;
-        window.removeEventListener('mousemove', onMouseMoveWindow);
-        window.removeEventListener('touchmove', onTouchMoveWindow);
-        window.removeEventListener('mouseup', onPointerUp);
-        window.removeEventListener('touchend', onPointerUp);
-      };
-
-      const onPointerDown = (clientX, clientY) => {
-        isDragging = true;
-        prevMousePos = { x: clientX, y: clientY };
-        window.addEventListener('mousemove', onMouseMoveWindow, { passive: true });
-        window.addEventListener('touchmove', onTouchMoveWindow, { passive: true });
-        window.addEventListener('mouseup', onPointerUp);
-        window.addEventListener('touchend', onPointerUp);
-      };
-
-      canvas.addEventListener('mousedown', (e) => onPointerDown(e.clientX, e.clientY));
-      canvas.addEventListener('touchstart', (e) => {
-        if (e.touches.length > 0) onPointerDown(e.touches[0].clientX, e.touches[0].clientY);
-      }, { passive: true });
-
-      function renderHeroStage() {
-        requestAnimationFrame(renderHeroStage);
-        if (!isHeroVisible || isScrolling) return; // Zero draw calls when offscreen or scrolling!
-        if (!isDragging) {
-          stageGroup.rotation.y += 0.007;
-          ringMesh.rotation.z += 0.01;
-        }
-        renderer.render(scene, camera);
-      }
-      renderHeroStage();
-    }
-
     function init3DEngines() {
-      if (typeof THREE === 'undefined') return;
       if (window.apple3DEngine) {
         window.apple3DEngine.init();
-      } else {
-        initHeroStageCanvas();
       }
     }
 
@@ -11177,7 +11064,11 @@ body {
 
     if (backToTopBtn) {
       backToTopBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (window.aureusScrollTo) {
+          window.aureusScrollTo(0, { duration: 1.2 });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       });
     }
 
@@ -11225,7 +11116,11 @@ body {
         if (el) {
           toggleShortcutsModal(false);
           toggleMobileMenu(false);
-          el.scrollIntoView({ behavior: 'smooth' });
+          if (window.aureusScrollTo) {
+            window.aureusScrollTo(el, { offset: -76 });
+          } else {
+            el.scrollIntoView({ behavior: 'smooth' });
+          }
         }
       };
 
@@ -11246,7 +11141,11 @@ body {
         case 'home':
           toggleShortcutsModal(false);
           toggleMobileMenu(false);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (window.aureusScrollTo) {
+            window.aureusScrollTo(0, { duration: 1.2 });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
           break;
         case 'genesis':
           jumpTo('genesis');
@@ -12217,7 +12116,14 @@ body {
           document.documentElement.classList.add('force-mobile-view');
           window.showOpalToast('📱 Switched to Opal Mobile App', 1800);
         }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (window.lenisInstance && typeof window.lenisInstance.resize === 'function') {
+          requestAnimationFrame(function() { window.lenisInstance.resize(); });
+        }
+        if (window.aureusScrollTo) {
+          window.aureusScrollTo(0, { immediate: true });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       };
 
       // 3. Tab Switching Architecture
@@ -12248,7 +12154,14 @@ body {
         if (navigator.vibrate) {
           try { navigator.vibrate(20); } catch(e){}
         }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (window.lenisInstance && typeof window.lenisInstance.resize === 'function') {
+          requestAnimationFrame(function() { window.lenisInstance.resize(); });
+        }
+        if (window.aureusScrollTo) {
+          window.aureusScrollTo(0, { immediate: true });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       };
 
       // 4. Dial Metric Switcher
@@ -12489,7 +12402,11 @@ body {
       window.scrollToCockpit = function() {
         var el = document.getElementById('opal-panel-shield');
         if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (window.aureusScrollTo) {
+            window.aureusScrollTo(el, { offset: -20 });
+          } else {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
           if (navigator.vibrate) try { navigator.vibrate(20); } catch(e){}
         }
       };
@@ -12508,43 +12425,9 @@ body {
         if (navigator.vibrate) try { navigator.vibrate(15); } catch(e){}
       };
 
-      // 14. Lenis Inertial Smooth Scrolling Engine ($10,000 Agency Kinetic Momentum)
-      // Reverse-Engineered from Viktor Oddy (MotionSites) & Shreyas Raj
-      (function initLenisSmoothScroll() {
-        function startLenis() {
-          if (typeof Lenis === 'undefined') {
-            setTimeout(startLenis, 150);
-            return;
-          }
-          try {
-            var lenis = new Lenis({
-              duration: 1.2,
-              easing: function(t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
-              orientation: 'vertical',
-              gestureOrientation: 'vertical',
-              smoothWheel: true,
-              wheelMultiplier: 1.0,
-              touchMultiplier: 1.2
-            });
-            window.lenisInstance = lenis;
+      // 14. Lenis Smooth Inertial Scrolling Engine managed by React Three Fiber Studio Bundle
 
-            function raf(time) {
-              lenis.raf(time);
-              requestAnimationFrame(raf);
-            }
-            requestAnimationFrame(raf);
-          } catch(e) {
-            console.warn('Lenis fallback to native scroll', e);
-          }
-        }
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', startLenis);
-        } else {
-          startLenis();
-        }
-      })();
-
-      // 15. Apple VisionOS Floating Dock Auto-Hide on Downward Scroll
+      // 15. Apple VisionOS Floating Dock Fallback Scroll Listener (primary handler inside bundle)
       (function initDockAutoHide() {
         var lastScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
         var dock = document.querySelector('.opal-floating-dock');
@@ -12561,185 +12444,7 @@ body {
         }, { passive: true });
       })();
 
-      // 16. Don Aurelius Interactive 3D WebGL Core (Three.js + Procedural Shader Artifact)
-      // Reverse-Engineered from Shreyas Raj / Mikey / Viktor Oddy 3D Pipelines
-      (function initAureus3DHeroCore() {
-        var canvas = document.getElementById('aureus-3d-hero-canvas');
-        if (!canvas) return;
-
-        function run3D() {
-          if (typeof THREE === 'undefined') {
-            setTimeout(run3D, 150);
-            return;
-          }
-
-          var stage = canvas.parentElement;
-          if (!stage) return;
-          var width = stage.clientWidth || 340;
-          var height = stage.clientHeight || 180;
-
-          var scene = new THREE.Scene();
-          var camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
-          camera.position.set(0, 0, 4.0);
-
-          var renderer;
-          try {
-            renderer = new THREE.WebGLRenderer({
-              canvas: canvas,
-              alpha: true,
-              antialias: true,
-              powerPreference: 'high-performance'
-            });
-            renderer.setSize(width, height);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-          } catch(e) {
-            console.warn('WebGL init error, keeping 2D poster fallback', e);
-            return;
-          }
-
-          // Studio Lighting
-          var ambientLight = new THREE.AmbientLight(0xfff0b3, 0.9);
-          scene.add(ambientLight);
-
-          var goldKeyLight = new THREE.DirectionalLight(0xf5c542, 2.4);
-          goldKeyLight.position.set(3, 4, 3);
-          scene.add(goldKeyLight);
-
-          var titanRimLight = new THREE.DirectionalLight(0x00f2ff, 1.6);
-          titanRimLight.position.set(-3, -2, -2);
-          scene.add(titanRimLight);
-
-          var coreGroup = new THREE.Group();
-          scene.add(coreGroup);
-
-          // Attempt loading Tripo3D exported model if available
-          if (typeof THREE.GLTFLoader !== 'undefined') {
-            var loader = new THREE.GLTFLoader();
-            loader.load('assets/aureus_core.glb', function(gltf) {
-              while (coreGroup.children.length > 0) {
-                coreGroup.remove(coreGroup.children[0]);
-              }
-              var model = gltf.scene;
-              model.scale.set(1.4, 1.4, 1.4);
-              coreGroup.add(model);
-              var poster = document.getElementById('aureus-3d-poster');
-              if (poster) poster.style.opacity = '0';
-            }, undefined, function() {
-              // Keeps procedural cube
-            });
-          }
-
-          // Procedural Obsidian & 24K Gold Quantum Cube
-          var cubeGeo = new THREE.BoxGeometry(1.5, 1.5, 1.5);
-          var cubeMat = new THREE.MeshPhysicalMaterial({
-            color: 0x05070a,
-            metalness: 0.92,
-            roughness: 0.15,
-            clearcoat: 1.0,
-            clearcoatRoughness: 0.08,
-            transparent: true,
-            opacity: 0.88
-          });
-          var outerCube = new THREE.Mesh(cubeGeo, cubeMat);
-          coreGroup.add(outerCube);
-
-          var edgesGeo = new THREE.EdgesGeometry(cubeGeo);
-          var edgesMat = new THREE.LineBasicMaterial({
-            color: 0xf5c542,
-            linewidth: 2,
-            transparent: true,
-            opacity: 0.85
-          });
-          var wireframe = new THREE.LineSegments(edgesGeo, edgesMat);
-          coreGroup.add(wireframe);
-
-          var coreGeo = new THREE.IcosahedronGeometry(0.65, 1);
-          var coreMat = new THREE.MeshStandardMaterial({
-            color: 0xffd700,
-            metalness: 0.95,
-            roughness: 0.25,
-            emissive: 0xd4a017,
-            emissiveIntensity: 0.5,
-            wireframe: true
-          });
-          var innerCore = new THREE.Mesh(coreGeo, coreMat);
-          coreGroup.add(innerCore);
-
-          var poster = document.getElementById('aureus-3d-poster');
-          if (poster) poster.style.opacity = '0.12';
-
-          var targetRotX = 0.25;
-          var targetRotY = 0.35;
-          var isDragging = false;
-          var prevPointerX = 0;
-          var prevPointerY = 0;
-
-          canvas.addEventListener('pointerdown', function(e) {
-            isDragging = true;
-            prevPointerX = e.clientX;
-            prevPointerY = e.clientY;
-            if (canvas.setPointerCapture) try { canvas.setPointerCapture(e.pointerId); } catch(err){}
-          });
-
-          canvas.addEventListener('pointermove', function(e) {
-            if (isDragging) {
-              var deltaX = e.clientX - prevPointerX;
-              var deltaY = e.clientY - prevPointerY;
-              targetRotY += deltaX * 0.012;
-              targetRotX += deltaY * 0.012;
-              prevPointerX = e.clientX;
-              prevPointerY = e.clientY;
-            }
-          });
-
-          window.addEventListener('pointerup', function() { isDragging = false; });
-
-          // Device Gyroscope tilt on mobile
-          if (window.DeviceOrientationEvent) {
-            window.addEventListener('deviceorientation', function(e) {
-              if (!isDragging && e.gamma !== null && e.beta !== null) {
-                targetRotY = (e.gamma / 45) * 0.7;
-                targetRotX = ((e.beta - 45) / 45) * 0.7;
-              }
-            }, { passive: true });
-          }
-
-          var clock = new THREE.Clock();
-          function animate() {
-            requestAnimationFrame(animate);
-            var elapsed = clock.getElapsedTime();
-
-            if (!isDragging) {
-              targetRotY += 0.006;
-            }
-
-            coreGroup.rotation.x += (targetRotX - coreGroup.rotation.x) * 0.08;
-            coreGroup.rotation.y += (targetRotY - coreGroup.rotation.y) * 0.08;
-
-            innerCore.rotation.x -= 0.015;
-            innerCore.rotation.y += 0.018;
-            innerCore.position.y = Math.sin(elapsed * 2.2) * 0.04;
-
-            renderer.render(scene, camera);
-          }
-          animate();
-
-          window.addEventListener('resize', function() {
-            if (!stage) return;
-            var w = stage.clientWidth || 340;
-            var h = stage.clientHeight || 180;
-            camera.aspect = w / h;
-            camera.updateProjectionMatrix();
-            renderer.setSize(w, h);
-          });
-        }
-
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', run3D);
-        } else {
-          run3D();
-        }
-      })();
+      // 16. Don Aurelius Interactive 3D WebGL Core handled by React Three Fiber Studio Bundle
     })();
   </script>
 

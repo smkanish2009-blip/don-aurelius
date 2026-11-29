@@ -6,9 +6,14 @@
   "scripts": {
     "start": "remotion preview",
     "build": "remotion render src/index.ts DonAureliusTutorial60s marketing/don_aurelius_tutorial.mp4 --browser-executable \"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\"",
-    "render": "remotion render src/index.ts DonAureliusTutorial60s marketing/don_aurelius_tutorial.mp4 --browser-executable \"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\""
+    "render": "remotion render src/index.ts DonAureliusTutorial60s marketing/don_aurelius_tutorial.mp4 --browser-executable \"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\"",
+    "build:web3d": "vite build --config vite.config.web3d.ts",
+    "typecheck:web3d": "tsc -p tsconfig.web3d.json --noEmit"
   },
   "dependencies": {
+    "@react-three/drei": "9.122.0",
+    "@react-three/fiber": "8.18.0",
+    "@react-three/postprocessing": "2.19.1",
     "@remotion/captions": "^4.0.534",
     "@remotion/cli": "^4.0.200",
     "@remotion/google-fonts": "^4.0.534",
@@ -17,6 +22,8 @@
     "@remotion/transitions": "^4.0.534",
     "@types/three": "^0.186.0",
     "gsap": "^3.15.0",
+    "lenis": "^1.3.29",
+    "postprocessing": "6.39.6",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "remotion": "^4.0.200",
@@ -25,6 +32,8 @@
   "devDependencies": {
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
-    "typescript": "^5.4.5"
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.4.5",
+    "vite": "^6.2.0"
   }
 }

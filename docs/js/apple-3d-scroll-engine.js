@@ -108,7 +108,11 @@
         const targetElem = document.getElementById(targetId);
         if (targetElem) {
           playAppleHapticClick(1400);
-          targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (window.aureusScrollTo) {
+            window.aureusScrollTo(targetElem, { offset: -76 });
+          } else {
+            targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
         }
       });
     });
@@ -205,12 +209,18 @@
 
     init() {
       this.canvas = document.getElementById('stage-3d-canvas');
-      if (!this.canvas || typeof THREE === 'undefined' || this.canvas.dataset.hasEngine) {
+      if (!this.canvas || this.canvas.dataset.hasEngine) {
         return;
       }
       this.canvas.dataset.hasEngine = 'true';
 
       this.setupContainer();
+
+      // Defer WebGL rendering to the React Three Fiber Studio runtime when mounted as a <div>
+      if (this.canvas.tagName !== 'CANVAS' || window.__AUREUS_R3F_ACTIVE__ || typeof THREE === 'undefined') {
+        return;
+      }
+
       this.setupScene();
       this.setupGeometry();
       this.setupLighting();
@@ -481,6 +491,10 @@
 
     setMode(mode) {
       this.currentMode = mode;
+      window.__aureusPendingHeroState = Object.assign(window.__aureusPendingHeroState || {}, { mode: mode });
+      if (window.AureusWeb3D && typeof window.AureusWeb3D.setHeroMode === 'function') {
+        window.AureusWeb3D.setHeroMode(mode);
+      }
       if (!this.outerIcosaMesh) return;
 
       if (mode === 'WIREFRAME') {
@@ -507,6 +521,14 @@
     onChapterChange(chapterIndex, scrollRatio) {
       this.activeChapter = chapterIndex;
       this.scrollProgress = scrollRatio;
+
+      window.__aureusPendingHeroState = Object.assign(window.__aureusPendingHeroState || {}, {
+        chapterIndex: chapterIndex,
+        scrollRatio: scrollRatio
+      });
+      if (window.AureusWeb3D && typeof window.AureusWeb3D.onHeroChapterChange === 'function') {
+        window.AureusWeb3D.onHeroChapterChange(chapterIndex, scrollRatio);
+      }
 
       // Adjust camera distance and core scale dynamically per chapter
       if (this.camera && this.coreGroup) {
