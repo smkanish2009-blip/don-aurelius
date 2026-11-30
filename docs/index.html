@@ -380,14 +380,15 @@
   }
   </script>
 
-  <!-- Typography: Apple SF Pro Display / Outfit / Plus Jakarta Sans / Syne & JetBrains Mono -->
+  <!-- Typography: Apple SF Pro Display / Archivo / Outfit / Plus Jakarta Sans / Syne & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@900&family=Cinzel:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
 
   <!-- React Three Fiber + Drei + Postprocessing + Lenis Studio Bundle -->
-  <script type="module" src="assets/web3d/aureus-studio-3d.js?v=20261129"></script>
+  <script type="module" src="assets/web3d/aureus-studio-3d.js?v=20261130"></script>
 
+  <link rel="stylesheet" href="css/pendulum-hero.css?v=20261130">
   <link rel="stylesheet" href="css/omniscience-warroom.css?v=original_gold_20261007">
   <link rel="stylesheet" href="css/apple-hig-motion.css?v=20261009">
   <link rel="stylesheet" href="css/reactbits-buttermax-luxury.css?v=20261009">
@@ -552,8 +553,11 @@
     }
 
     /* Section Smooth Scroll Offset Guard */
-    section, #overview, #genesis, #architectural-specs, #google-dossier, #founder, #war-room, #pricing-plans, #faq, #terminal-access {
+    section, #quantum-overview, #genesis, #architectural-specs, #google-dossier, #founder, #war-room, #pricing-plans, #faq, #terminal-access {
       scroll-margin-top: 96px;
+    }
+    #overview {
+      scroll-margin-top: 0;
     }
 
     /* Top Glowing Laser Progress Bar (Zero-Reflow ScaleX) */
@@ -4805,7 +4809,7 @@
 
 
 /* Extra High Specificity Overrides for Immediate Visual Impact */
-.hero h1.hero-headline-composer, h1.hero-headline-composer {
+.hero .hero-headline-composer, .hero-headline-composer {
   font-family: var(--font-display, 'Outfit', sans-serif) !important;
   font-size: clamp(3.2rem, 7.8vw, 6.6rem) !important;
   font-weight: 800 !important;
@@ -4817,7 +4821,7 @@
   text-shadow: none !important;
 }
 
-.hero h1.hero-headline-composer .giga-title, h1.hero-headline-composer .giga-title {
+.hero .hero-headline-composer .giga-title, .hero-headline-composer .giga-title {
   font-size: clamp(3.8rem, 9.8vw, 8.2rem) !important;
   font-weight: 900 !important;
   letter-spacing: -0.045em !important;
@@ -5413,18 +5417,18 @@ body {
         gap: 4px !important;
         font-size: 0.70rem !important;
       }
-      .giga-title, h1.hero-headline-composer .giga-title {
+      .giga-title, .hero-headline-composer .giga-title {
         font-size: clamp(2.2rem, 8.8vw, 3.4rem) !important;
         line-height: 1.06 !important;
         letter-spacing: -0.02em !important;
         word-break: normal !important;
       }
-      h1.hero-headline-composer {
+      .hero-headline-composer {
         font-size: clamp(1.6rem, 5.8vw, 2.2rem) !important;
         line-height: 1.15 !important;
       }
-      h1.hero-headline-composer span[style*="font-size:1.15rem"],
-      h1.hero-headline-composer span[style*="font-size: 1.15rem"] {
+      .hero-headline-composer span[style*="font-size:1.15rem"],
+      .hero-headline-composer span[style*="font-size: 1.15rem"] {
         font-size: 0.82rem !important;
         margin-top: 8px !important;
         line-height: 1.4 !important;
@@ -7199,6 +7203,34 @@ body {
            ==================================================================== -->
       <div class="opal-screen active" id="opal-screen-shield">
         <!-- ====================================================================
+             PENDULUM 3D SWINGING WIPER HERO (Mobile Sovereign Card Integration)
+             ==================================================================== -->
+        <section class="pd pd-upper opal-pendulum-card" id="opal-pendulum-hero" aria-label="Don Aurelius Interactive Pendulum Hero" style="--pd-font: 'Archivo', 'Outfit', system-ui, sans-serif; --pd-track: -0.035em;">
+          <div class="pd-wipe" aria-hidden="true"></div>
+          <div class="pd-glow" aria-hidden="true"></div>
+          <h2 class="pd-sr" data-sr>Need gold alpha? Want live proof? Need AI co-pilot? Need risk shield? Ready to trade? We got you.</h2>
+          <div class="pd-lines" aria-hidden="true">
+            <p class="pd-line pd-q"><span data-q>Need gold alpha?</span></p>
+            <p class="pd-line pd-a"><span data-a>We got you.</span></p>
+          </div>
+          <a class="pd-hit" href="#opal-hero-stage" aria-label="Need gold alpha?"></a>
+          <div class="pd-shadow" aria-hidden="true"></div>
+          <svg class="pd-cord" aria-hidden="true"><line></line><circle r="3.4"></circle></svg>
+          <canvas class="pd-gl" aria-hidden="true"></canvas>
+          <span class="pd-grab" aria-hidden="true" title="Grab and throw the Sovereign Gold tile"></span>
+          <div class="pd-foot">
+            <span class="pd-tagline">XAUUSD AI · 0.38ms MT5 · Drag &amp; Throw Tile</span>
+            <div class="pd-foot-actions">
+              <a class="pd-foot-link" href="#opal-hero-stage" data-pendulum-scroll-link>Explore Suite &darr;</a>
+              <button type="button" class="pd-wipe-toggle" data-pendulum-wipe-toggle aria-pressed="false">
+                <span class="pd-wipe-dot" aria-hidden="true"></span>
+                <span data-pendulum-wipe-label>Gold Wipe</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
              HIGH-END CINEMATIC OPAL HERO SHOWCASE (Proper In-Flow Alignment)
              ==================================================================== -->
         <div class="opal-hero-showcase" id="opal-hero-stage">
@@ -7211,10 +7243,10 @@ body {
           </div>
 
           <!-- Massive Editorial Typography -->
-          <h1 class="opal-hero-headline">
+          <h2 class="opal-hero-headline">
             <span class="opal-hero-gold-text">DON AURELIUS</span>
             <span class="opal-hero-sub-headline">SOVEREIGN QUANT INTELLIGENCE</span>
-          </h1>
+          </h2>
 
           <p class="opal-hero-lead">
             Autonomous multi-agent neural syndicate executing high-volatility spot Gold regimes with 0.38ms sub-millisecond precision.
@@ -8232,8 +8264,36 @@ body {
   <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" aria-hidden="true"></div>
 
   <main id="main-content">
-    <!-- Hero Section -->
-    <section class="hero" id="overview">
+    <!-- ==========================================================================
+         PENDULUM 3D SWINGING WIPER HERO (Desktop Full-Bleed Opening Hero)
+         ========================================================================== -->
+    <section class="pd pd-upper aureus-pendulum-hero" id="overview" aria-label="Don Aurelius Interactive Pendulum Hero" style="--pd-font: 'Archivo', 'Outfit', system-ui, sans-serif; --pd-track: -0.035em;">
+      <div class="pd-wipe" aria-hidden="true"></div>
+      <div class="pd-glow" aria-hidden="true"></div>
+      <h1 class="pd-sr" data-sr>Don Aurelius — Need gold alpha? Tired of losses? Need 0.38ms MT5? Want live proof? Need risk shield? Want AI trading? We got you.</h1>
+      <div class="pd-lines" aria-hidden="true">
+        <p class="pd-line pd-q"><span data-q>Need gold alpha?</span></p>
+        <p class="pd-line pd-a"><span data-a>We got you.</span></p>
+      </div>
+      <a class="pd-hit" href="#quantum-overview" aria-label="Need gold alpha?"></a>
+      <div class="pd-shadow" aria-hidden="true"></div>
+      <svg class="pd-cord" aria-hidden="true"><line></line><circle r="3.4"></circle></svg>
+      <canvas class="pd-gl" aria-hidden="true"></canvas>
+      <span class="pd-grab" aria-hidden="true" title="Grab and throw the 3D Sovereign Gold tile"></span>
+      <div class="pd-foot">
+        <span class="pd-tagline">Autonomous XAUUSD AI · 0.38ms MT5 Routing · Grab &amp; Throw the Tile</span>
+        <div class="pd-foot-actions">
+          <a class="pd-foot-link" href="#quantum-overview" data-pendulum-scroll-link>Explore Sovereign Architecture &darr;</a>
+          <button type="button" class="pd-wipe-toggle" data-pendulum-wipe-toggle aria-pressed="false">
+            <span class="pd-wipe-dot" aria-hidden="true"></span>
+            <span data-pendulum-wipe-label>Gold Wipe</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sovereign Quantum Overview Section (R3F Studio HDRI + Telemetry) -->
+    <section class="hero hero-quantum-overview" id="quantum-overview">
       <div class="container">
                 <!-- Composer-Style Top Announcement Ribbon -->
         <div class="composer-top-banner" role="banner" style="margin-bottom: 24px;">
@@ -8245,11 +8305,11 @@ body {
           </div>
         </div>
 
-        <h1 class="hero-headline-composer">
+        <h2 class="hero-headline-composer">
           Meet<br>
           <span class="giga-title">Don Aurelius</span>
           <span style="display:block; font-size:1.15rem; font-weight:600; color:var(--gold-primary); font-family:var(--font-mono); margin-top:14px; letter-spacing:0.04em; text-transform:uppercase;">Autonomous AI Trading Bot for Spot Gold (XAUUSD) • MetaTrader 5</span>
-        </h1>
+        </h2>
 
         <p class="tagline">
           Build, simulate, and execute spot Gold (XAUUSD) trading algorithms with multi-agent AI, 1,000-path Monte Carlo physics, and automated MetaTrader 5 routing. No coding required.

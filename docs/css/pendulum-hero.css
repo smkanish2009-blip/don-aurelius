@@ -1,0 +1,309 @@
+/* PENDULUM — Don Aurelius Scoped Integration
+   Preserves the exact tuned layout, clipping, and responsive metrics from Pendulum (.pd),
+   layered cleanly with Don Aurelius Obsidian & 24K Gold Sovereign styling. */
+.pd {
+  --pd-font: "Archivo", "Outfit", system-ui, sans-serif;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  height: 100vh;
+  height: 100svh;
+  min-height: 520px;
+  background: var(--pd-bg, #07090f);
+  color: var(--pd-paper, #fff8f1);
+}
+
+/* Tuned subtle studio glow & grain overlay */
+.pd-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    120% 80% at 50% 48%,
+    rgba(245, 197, 66, 0.14),
+    rgba(255, 255, 255, 0) 56%,
+    rgba(0, 0, 0, 0.28) 100%
+  );
+}
+.pd-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.pd-wipe {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--pd-bg2, #f5c542);
+  display: none;
+}
+.pd-wipe-on .pd-wipe {
+  display: block;
+}
+
+.pd-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.pd-line {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 0 6% 12vh; /* lifted with padding, not a transform, so the swap sits exactly on the cord */
+  font-family: var(--pd-font);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: var(--pd-track, -0.035em);
+  font-size: calc(clamp(44px, 9.6vw, 168px) * var(--pd-shrink, 1));
+  will-change: clip-path;
+}
+.pd-upper .pd-line {
+  text-transform: uppercase;
+}
+.pd-line > span {
+  display: block;
+  max-width: 11ch;
+}
+.pd-q {
+  color: var(--pd-ink, #8a7028);
+}
+.pd-a {
+  color: var(--pd-paper, #fff8f1);
+}
+/* Until engine initializes, only the question renders */
+.pd:not(.pd-on) .pd-a {
+  visibility: hidden;
+}
+.pd-wipe-on .pd-q {
+  color: var(--pd-qink, var(--pd-paper));
+}
+.pd-hit {
+  position: absolute;
+  inset: 22% 8% 34%;
+  z-index: 3;
+  cursor: pointer;
+}
+
+.pd-cord {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+  overflow: visible;
+}
+.pd-cord line {
+  stroke: var(--pd-cord, #9e7715);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.pd-cord circle {
+  fill: var(--pd-cord, #9e7715);
+}
+.pd-gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  display: block;
+  pointer-events: none;
+}
+.pd-grab {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  width: 1px;
+  height: 1px;
+  border-radius: 30%;
+  cursor: grab;
+  touch-action: none;
+}
+.pd-grab:active {
+  cursor: grabbing;
+}
+.pd-shadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  border-radius: 30%;
+  background: rgba(245, 197, 66, 0.22);
+  filter: blur(22px);
+  will-change: transform;
+}
+.pd-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.pd-still .pd-q {
+  display: none;
+}
+.pd-still .pd-a {
+  visibility: visible;
+}
+
+/* Bottom footer slot: Pendulum engine measures .pd-foot top to keep tile clear */
+.pd-foot {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 7;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 0 20px clamp(22px, 5vh, 42px);
+  text-align: center;
+}
+
+/* Don Aurelius Foot Controls & Seamless Seam */
+#overview.aureus-pendulum-hero {
+  scroll-margin-top: 0;
+}
+.aureus-pendulum-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44px;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(to bottom, rgba(7, 9, 15, 0), #030508);
+}
+.pd-tagline {
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 248, 241, 0.85);
+}
+.pd-foot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+.pd-foot-link,
+.pd-wipe-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.25s ease, border-color 0.25s ease;
+}
+.pd-foot-link {
+  background: rgba(245, 197, 66, 0.14);
+  border: 1px solid rgba(245, 197, 66, 0.42);
+  color: #f5c542;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.pd-foot-link:hover {
+  transform: translateY(-2px);
+  background: rgba(245, 197, 66, 0.24);
+  border-color: rgba(245, 197, 66, 0.72);
+}
+.pd-wipe-toggle {
+  background: rgba(12, 16, 24, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff8f1;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.pd-wipe-toggle:hover {
+  transform: translateY(-2px);
+  border-color: rgba(245, 197, 66, 0.55);
+}
+.pd-wipe-toggle .pd-wipe-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f5c542;
+  box-shadow: 0 0 8px rgba(245, 197, 66, 0.65);
+}
+.pd-wipe-on .pd-tagline {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(7, 9, 15, 0.88);
+  color: #fff8f1;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.pd-wipe-on .pd-foot-link {
+  background: rgba(7, 9, 15, 0.9);
+  border-color: rgba(245, 197, 66, 0.55);
+  color: #f5c542;
+}
+.pd-wipe-on .pd-wipe-toggle {
+  background: #07090f;
+  border-color: rgba(245, 197, 66, 0.6);
+}
+
+/* Mobile Opal Card Integration (<= 768px) */
+.opal-pendulum-card.pd {
+  width: 100%;
+  height: clamp(460px, 66svh, 580px);
+  min-height: 460px;
+  border-radius: 28px;
+  border: 1px solid rgba(245, 197, 66, 0.34);
+  border-top: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.85), 0 0 36px rgba(245, 197, 66, 0.12);
+  margin: 4px 0 14px;
+  flex-shrink: 0;
+}
+.opal-pendulum-card .pd-line {
+  padding: 0 6% 14vh;
+  font-size: calc(clamp(34px, 10.5vw, 64px) * var(--pd-shrink, 1));
+}
+.opal-pendulum-card .pd-foot {
+  padding: 0 14px 18px;
+  gap: 8px;
+}
+.opal-pendulum-card .pd-tagline {
+  font-size: 10px;
+  letter-spacing: 0.11em;
+}
+.opal-pendulum-card .pd-foot-link,
+.opal-pendulum-card .pd-wipe-toggle {
+  padding: 7px 12px;
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  .pd-line {
+    font-size: calc(clamp(38px, 12vw, 72px) * var(--pd-shrink, 1));
+    padding-bottom: 20vh;
+  }
+  .pd-tagline {
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-wrap: balance;
+  }
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <!-- Transparent square emblem for the glossy 3D Pendulum tile face -->
+  <g transform="translate(256 256)">
+    <!-- Outer orbital ring echoing Don Aurelius + Pendulum orbit lineage -->
+    <ellipse cx="0" cy="0" rx="176" ry="92" transform="rotate(-28)" stroke="#07090F" stroke-width="28" stroke-linecap="round" stroke-dasharray="470 72"/>
+    <ellipse cx="0" cy="0" rx="176" ry="92" transform="rotate(-28)" stroke="#FFF8F1" stroke-width="8" stroke-linecap="round" stroke-dasharray="140 620" stroke-dashoffset="-115" opacity="0.9"/>
+
+    <!-- Central Sovereign Bullion Monolith / Crowned Delta A -->
+    <circle cx="0" cy="0" r="88" fill="#07090F"/>
+    <circle cx="0" cy="0" r="78" stroke="#FFF8F1" stroke-width="3" stroke-opacity="0.28"/>
+
+    <!-- Sculpted Delta A Crest inside medallion -->
+    <path d="M0 -48 L42 38 L22 38 L12 16 L-12 16 L-22 38 L-42 38 Z M0 -14 L-8 4 L8 4 Z" fill="#F5C542"/>
+    <!-- Imperial Crown Spark Above Apex -->
+    <circle cx="0" cy="-64" r="6" fill="#FFF8F1"/>
+
+    <!-- Orbital Node Dot -->
+    <circle cx="138" cy="-84" r="22" fill="#07090F"/>
+    <circle cx="138" cy="-84" r="10" fill="#FFF8F1"/>
+  </g>
+</svg>

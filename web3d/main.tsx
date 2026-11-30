@@ -5,12 +5,14 @@ import { initGlobalLenis } from './scroll';
 import { HeroQuantumCoreMount } from './scenes/HeroQuantumCoreScene';
 import { MobileOpalCoreMount } from './scenes/MobileOpalCoreScene';
 import { TacticalEarthMount } from './scenes/TacticalEarthScene';
+import { initPendulumHeroes } from './pendulum/initPendulumHeroes';
 
 publishGlobalBridge();
 initGlobalCursorTracking();
 
 function bootStudioExperience(): void {
   initGlobalLenis();
+  initPendulumHeroes();
 
   // 1. Desktop Hero Quantum Core (#stage-3d-canvas)
   const heroContainer = document.getElementById('stage-3d-canvas');

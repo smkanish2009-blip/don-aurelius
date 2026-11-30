@@ -152,6 +152,12 @@ export function getScrollDynamics(): Readonly<ScrollDynamicsState> {
   return scrollDynamics;
 }
 
+export interface PendulumBridgeApi {
+  setWipe: (enabled: boolean) => void;
+  toggleWipe: () => boolean;
+  isWipeEnabled: () => boolean;
+}
+
 export interface AureusWeb3DApi {
   isReady: boolean;
   setHeroMode: (mode: HeroMode) => void;
@@ -162,6 +168,7 @@ export interface AureusWeb3DApi {
   setCockpitGlobeTab: (active: boolean) => void;
   registerEarthHooks: (hooks: EarthHostHooks) => void;
   scrollTo?: (target: string | number | HTMLElement, options?: { offset?: number; duration?: number; immediate?: boolean }) => void;
+  pendulum?: PendulumBridgeApi;
 }
 
 declare global {
@@ -173,6 +180,7 @@ declare global {
     __aureusPendingEarthState?: Partial<EarthBridgeState>;
     lenisInstance?: import('lenis').default;
     aureusScrollTo?: (target: string | number | HTMLElement, options?: { offset?: number; duration?: number; immediate?: boolean }) => void;
+    switchOpalTab?: (tabName: string) => void;
   }
 }
 
