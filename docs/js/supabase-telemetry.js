@@ -193,10 +193,10 @@
     const agentPills = document.querySelectorAll('.consensus-agent-pills .c-pill');
     if (agentPills.length >= 4) {
       const votes = [
-        { elem: agentPills[0], vote: cons.hawk_vote || 'BUY', reason: cons.hawk_reason, prefix: '🦅' },
-        { elem: agentPills[1], vote: cons.radar_vote || 'BUY', reason: cons.radar_reason, prefix: '📡' },
-        { elem: agentPills[2], vote: cons.predator_vote || 'BUY', reason: cons.predator_reason, prefix: '🐅' },
-        { elem: agentPills[3], vote: cons.inquisitor_vote || 'PASS', reason: cons.inquisitor_reason, prefix: '⚔️' }
+        { elem: agentPills[0], vote: cons.hawk_vote || 'BUY', reason: cons.hawk_reason, prefix: 'HAWK:' },
+        { elem: agentPills[1], vote: cons.radar_vote || 'BUY', reason: cons.radar_reason, prefix: 'RADAR:' },
+        { elem: agentPills[2], vote: cons.predator_vote || 'BUY', reason: cons.predator_reason, prefix: 'PREDATOR:' },
+        { elem: agentPills[3], vote: cons.inquisitor_vote || 'PASS', reason: cons.inquisitor_reason, prefix: 'INQUISITOR:' }
       ];
 
       votes.forEach(({ elem, vote, reason, prefix }) => {
@@ -229,7 +229,7 @@
   function updateConnectionBadge(isConnected) {
     let badge = document.getElementById('supabase-live-badge');
     if (!badge) {
-      const podHeader = document.querySelector('.sidebar-glass-pod .sidebar-pod-header');
+      const podHeader = document.querySelector('.sidebar-glass-pod .sidebar-pod-header, .sidebar-pod .sidebar-pod-header');
       if (podHeader) {
         badge = document.createElement('span');
         badge.id = 'supabase-live-badge';
